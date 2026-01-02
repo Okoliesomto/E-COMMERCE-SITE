@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NaijaShop - Online Shopping in Nigeria</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #ff6b00;
+      --primary-dark: #e05500;
+      --secondary: #282828;
+      --success: #00b894;
+      --danger: #d63031;
+      --warning: #fdcb6e;
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --text: #282828;
+      --text-light: #6c757d;
+      --border: #dee2e6;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 0.5rem 2rem;
+      font-size: 0.9rem;
+      text-align: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-banner a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    header {
+      background: var(--card);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-container {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    .search-bar input:focus {
+      outline: none;
+    }
+
+    .search-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .search-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-btn:hover {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 1.5rem;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -10px;
+      background: var(--danger);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .category-nav {
+      background: var(--secondary);
+      padding: 0.75rem 2rem;
+    }
+
+    .category-list {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+    }
+
+    .category-link {
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    .category-link:hover {
+      border-color: var(--primary);
+    }
+
+    .promo-banner {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .promo-slider {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      padding: 3rem;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-slider::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+
+    .promo-slider h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .promo-slider p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .shop-now-btn {
+      background: white;
+      color: var(--primary);
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .shop-now-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .flash-sales {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      color: var(--text);
+    }
+
+    .flash-badge {
+      background: var(--danger);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .timer {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .timer-box {
+      background: var(--bg);
+      padding: 0.5rem;
+      border-radius: 4px;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--danger);
+      color: white;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+    }
+
+    .product-info {
+      padding: 1rem;
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-left: 0.5rem;
+    }
+
+    .discount-percent {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .stars {
+      color: #fbbf24;
+    }
+
+    .rating-count {
+      color: var(--text-light);
+    }
+
+    .express-delivery {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--success);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .add-to-cart-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .add-to-cart-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .categories-section {
+      margin: 3rem 0;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .category-card {
+      background: var(--card);
+      padding: 2rem 1rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+      background: var(--primary);
+      color: white;
+    }
+
+    .category-icon {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .category-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .category-count {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      right: -450px;
+      top: 0;
+      width: 450px;
+      height: 100vh;
+      background: var(--card);
+      box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+      transition: right 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+    }
+
+    .cart-header h2 {
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text);
+      padding: 0.25rem 0.5rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--bg);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .cart-item-image {
+      width: 80px;
+      height: 80px;
+      background: var(--card);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+
+    .cart-item-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--card);
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: var(--primary);
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .qty-display {
+      font-weight: 600;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .cart-summary {
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .summary-row.total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding-top: 0.75rem;
+      border-top: 2px solid var(--border);
+      margin-top: 0.75rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1rem;
+    }
+
+    .checkout-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-light);
+    }
+
+    .empty-cart-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 999;
+    }
+
+    .overlay.active {
+      display: block;
+    }
+
+    .notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: var(--success);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 1001;
+      animation: slideIn 0.3s ease;
+      max-width: 350px;
+    }
+
+    .notification.show {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    footer {
+      background: var(--secondary);
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.75rem;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    .footer-section ul li:hover {
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      opacity: 0.7;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .social-icon:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 968px) {
+      nav {
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+      }
+
+      .nav-actions {
+        grid-column: 1 / -1;
+        justify-content: space-around;
+      }
+
+      .search-container {
+        grid-column: 1 / -1;
+      }
+
+      .category-nav {
+        overflow-x: auto;
+      }
+
+      .cart-sidebar {
+        width: 100%;
+        right: -100%;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+
+      .promo-slider h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-banner">
+    <div>🎉 New Year Sale! Up to 70% OFF on Electronics - <a href="#flash">Shop Now</a></div>
+    <div>📞 Call us: 0800-SHOP-NOW</div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">🛍️ NaijaShop</a>
+      
+      <div class="search-container">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search for products, brands and categories">
+          <button class="search-btn" onclick="searchProducts()">SEARCH</button>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn">
+          <span class="nav-icon">👤</span>
+          <span>Account</span>
+        </button>
+        <button class="nav-btn">
+          <span class="nav-icon">❤️</span>
+          <span>Wishlist</span>
+        </button>
+        <button class="nav-btn" onclick="toggleCart()">
+          <span class="nav-icon">🛒</span>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="category-nav">
+    <div class="category-list">
+      <a href="#" class="category-link" onclick="filterByCategory('all')">All Products</a>
+      <a href="#" class="category-link" onclick="filterByCategory('phones')">📱 Phones & Tablets</a>
+      <a href="#" class="category-link" onclick="filterByCategory('laptops')">💻 Computing</a>
+      <a href="#" class="category-link" onclick="filterByCategory('electronics')">📺 Electronics</a>
+      <a href="#" class="category-link" onclick="filterByCategory('fashion')">👕 Fashion</a>
+      <a href="#" class="category-link" onclick="filterByCategory('home')">🏠 Home & Office</a>
+      <a href="#" class="category-link" onclick="filterByCategory('sports')">⚽ Sports</a>
+      <a href="#" class="category-link" onclick="filterByCategory('beauty')">💄 Health & Beauty</a>
+    </div>
+  </div>
+
+  <div class="promo-banner">
+    <div class="promo-slider">
+      <h2>🎁 New Year Mega Sale</h2>
+      <p>Get up to 70% discount on selected items</p>
+      <button class="shop-now-btn" onclick="document.getElementById('flash').scrollIntoView({behavior: 'smooth'})">
+        SHOP NOW
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section id="flash" class="flash-sales">
+      <div class="section-header">
+        <div class="section-title">
+          <h2>⚡ Flash Sales</h2>
+          <span class="flash-badge">Limited Time</span>
+        </div>
+        <div class="timer">
+          Time Left: 
+          <span class="timer-box" id="hours">12</span>:
+          <span class="timer-box" id="minutes">34</span>:
+          <span class="timer-box" id="seconds">56</span>
+        </div>
+      </div>
+      
+      <div class="products-grid" id="flashProducts"></div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>🔥 Best Deals</h2>
+      </div>
+      
+      <div class="products-grid" id="regularProducts"></div>
+    </section>
+
+    <section class="categories-section">
+      <h2 style="margin-bottom: 2rem;">Shop by Category</h2>
+      <div class="categories-grid">
+        <div class="category-card" onclick="filterByCategory('phones')">
+          <div class="category-icon">📱</div>
+          <h3>Phones & Tablets</h3>
+          <p class="category-count">1,500+ items</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('laptops')">
+          <div class="category-icon">💻</div>
+          <h3>Computing</h3>
+          <p class="category-count">850+ items</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('electronics')">
+          <div class="category-icon">📺</div>
+          <h3>Electronics</h3>
+          <p class="category-count">2,100+ items</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('fashion')">
+          <div class="category-icon">👕</div>
+          <h3>Fashion</h3>
+          <p class="category-count">3,200+ items</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('home')">
+          <div class="category-icon">🏠</div>
+          <h3>Home & Office</h3>
+          <p class="category-count">1,800+ items</p>
+        </div>
+        <div class="category-card" onclick="filterByCategory('sports')">
+          <div class="category-icon">⚽</div>
+          <h3>Sports</h3>
+          <p class="category-count">950+ items</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Cart (<span id="cartItemCount">0</span>)</h2>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <div class="empty-cart-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Browse our categories and discover our best deals!</p>
+      </div>
+    </div>
+
+    <div class="cart-summary" id="cartSummary" style="display: none;">
+      <div class="summary-row">
+        <span>Subtotal:</span>
+        <span id="subtotal">₦0</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery:</span>
+        <span id="delivery">₦0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total:</span>
+        <span id="cartTotal">₦0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">
+        PROCEED TO CHECKOUT (₦<span id="checkoutTotal">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+  <div class="notification" id="notification">
+    <span style="font-size: 1.5rem;">✓</span>
+    <div>
+      <strong id="notificationText">Added to cart!</strong>
+      <p style="font-size: 0.85rem; opacity: 0.9; margin-top: 0.25rem;">Item successfully added to your cart</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About NaijaShop</h3>
+        <ul>
+          <li>About Us</li>
+          <li>Our Team</li>
+          <li>Careers</li>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Customer Service</h3>
+        <ul>
+          <li>Help Center</li>
+          <li>How to Shop</li>
+          <li>Delivery Options</li>
+          <li>Track Your Order</li>
+          <li>Return Policy</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>My Account</h3>
+        <ul>
+          <li>Sign In</li>
+          <li>View Cart</li>
+          <li>My Wishlist</li>
+          <li>Track Order</li>
+          <li>Help</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <ul>
+          <li>📧 support@naijashop.com</li>
+          <li>📞 0800-SHOP-NOW</li>
+          <li>📍 Lagos, Nigeria</li>
+        </ul>
+        <div class="social-links">
+          <div class
